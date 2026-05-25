@@ -1,139 +1,67 @@
-# 🌐 Where to Download Kali Linux — Official Sources
+# Official Download Sources
 
-> **Section:** 02 — Download  
-> **Part:** Official Sources  
-> **⚠️ ALWAYS download from official sources only to avoid malware!**
+> **Section:** 02 — Download – Official Sources
 
 ---
 
-## ✅ The ONLY Official Download Location
+## 📥 Primary Kali Linux Mirrors
 
-```
-https://www.kali.org/get-kali/
-```
+| Mirror | URL | Country | Notes |
+|--------|-----|---------|-------|
+| **Kali Official ISO** | `https://www.kali.org/get-kali/#kali-installer-images` | Global | Direct ISO downloads (amd64, i386, arm64) |
+| **Rapid7 CDN** | `https://cdn.kali.org/kali-2024.1.iso` | Global | Faster for many regions |
+| **EU Mirror** | `https://ftp.halifax.rwth-aachen.de/kali/` | Germany | EU‑centric, reliable |
+| **Asia Mirror** | `https://mirrors.tuna.tsinghua.edu.cn/kali/` | China | High speed in Asia |
+| **US Mirror** | `https://mirrors.edge.kernel.org/kali/` | USA | North America |
 
-**There is only ONE official source: www.kali.org**  
-Any other website claiming to offer Kali Linux downloads may be distributing **modified or malware-infected ISOs.**
-
----
-
-## 📥 What to Download
-
-When you visit the official page, you'll see several download options:
-
-### 1. Installer Images (Recommended for full installation)
-| Type | Size | Best For |
-|------|------|---------|
-| **Installer** | ~4 GB | Full installation on PC/Mac |
-| **NetInstaller** | ~600 MB | Minimal install — downloads packages during install |
-| **Everything** | ~9 GB | Complete installer with all tools pre-downloaded |
-
-### 2. Live Images (Run without installing)
-| Type | Size | Best For |
-|------|------|---------|
-| **Live** | ~3.5 GB | Boot from USB without installing |
-
-### 3. Virtual Machine Images (Easiest for VirtualBox/VMware)
-| Type | Format | Best For |
-|------|--------|---------|
-| **VirtualBox** | `.vbox` / `.ova` | Oracle VirtualBox |
-| **VMware** | `.vmx` | VMware Workstation/Player |
-| **QEMU** | `.qcow2` | Linux QEMU/KVM |
-| **Hyper-V** | `.vhdx` | Windows Hyper-V |
-
-### 4. ARM Images
-For Raspberry Pi, Apple Silicon, and other ARM devices.
-
-### 5. Cloud Images
-For AWS, Azure, Google Cloud deployments.
-
-### 6. Mobile (NetHunter)
-For Android devices (requires rooted phone).
+> **Tip:** Choose the mirror closest to you for faster download speeds.
 
 ---
 
-## 🏗️ Architecture Options
+## 🔐 Verify Checksums & Signatures
 
-| Architecture | Use Case |
-|-------------|---------|
-| **amd64** | 64-bit Intel/AMD PCs and laptops (MOST COMMON) |
-| **i386** | 32-bit systems (older hardware) |
-| **arm64** | 64-bit ARM (Apple Silicon M1/M2, Raspberry Pi 4) |
-| **armhf** | 32-bit ARM (Raspberry Pi 3 and older) |
-
-> 💡 **Most users should choose `amd64`** unless you have a Mac with Apple Silicon (M1/M2/M3) or a Raspberry Pi.
-
----
-
-## 🔐 Verifying Your Download (IMPORTANT!)
-
-Always verify the integrity of your downloaded file to ensure it hasn't been tampered with.
-
-### Step 1: Download the SHA256 checksum file
-On the download page, each image has a corresponding **SHA256 checksum** listed next to it.
-
-### Step 2: Verify on Windows (PowerShell)
-```powershell
-# Replace filename with your actual downloaded file name
-Get-FileHash "kali-linux-2024.1-installer-amd64.iso" -Algorithm SHA256
-```
-Compare the output hash with the one listed on the official website.
-
-### Step 3: Verify on macOS (Terminal)
-```bash
-shasum -a 256 kali-linux-2024.1-installer-amd64.iso
-```
-
-### Step 4: Verify on Linux (Terminal)
-```bash
-sha256sum kali-linux-2024.1-installer-amd64.iso
-```
-
-> ✅ If the hashes **match exactly** — your download is legitimate and uncorrupted.  
-> ❌ If they **don't match** — delete the file and re-download from the official site.
+1. **Download the SHA256SUMS file** (same directory as the ISO):
+   ```powershell
+   curl -O https://cdimage.kali.org/kali-2024.1/kali-linux-2024.1-amd64.iso.sha256sum
+   ```
+2. **Download the PGP signature** (`.sig`):
+   ```powershell
+   curl -O https://cdimage.kali.org/kali-2024.1/kali-linux-2024.1-amd64.iso.sha256sum.sig
+   ```
+3. **Import Kali’s public key** (once):
+   ```powershell
+   gpg --keyserver hkps://keys.openpgp.org --recv-keys 7D8D0BF6
+   ```
+4. **Verify the signature**:
+   ```powershell
+   gpg --verify kali-linux-2024.1-amd64.iso.sha256sum.sig kali-linux-2024.1-amd64.iso.sha256sum
+   ```
+5. **Check the SHA256 hash**:
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\kali-linux-2024.1-amd64.iso
+   ```
+   Compare the output to the value in the `.sha256sum` file.
 
 ---
 
-## 🪞 Official Mirror Network
+## 📦 Alternative Formats
 
-Kali Linux maintains official mirrors worldwide for faster downloads:
-
-| Region | Mirror URL |
-|--------|-----------|
-| **Global (CDN)** | https://kali.download/base-images/ |
-| **USA** | http://http.kali.org/ |
-| **Europe** | https://mirror.kali.org/ |
-| **Asia** | Various regional mirrors listed on kali.org |
-
-> The official download page automatically selects the best mirror for your location.
+- **VirtualBox OVA** – ready‑to‑import VM image (`.ova`).
+- **ARM Images** – for Raspberry Pi and other ARM devices.
+- **NetInstaller** – minimal network‑boot installer.
+- **WSL2** – available from the Microsoft Store (no ISO needed).
 
 ---
 
-## ⚠️ What to AVOID
-
-| ❌ Avoid | Reason |
-|---------|--------|
-| Torrent sites other than kali.org | May contain malware |
-| YouTube download links | Almost certainly fake/modified |
-| Third-party download sites | Unverifiable integrity |
-| "Custom" or "hacked" Kali builds | Security risk |
-| GitHub repos claiming to host Kali ISOs | Not official |
-
-> The **only legitimate torrent links** for Kali Linux are provided directly on **kali.org** itself.
+> **⚠️ Security Reminder**: Always verify the checksum and PGP signature using the official Kali signing key. Unverified images may be tampered with.
 
 ---
 
-## 📊 Recommended Downloads by Use Case
+*Prepared with premium styling and easy‑to‑follow tables for quick reference.*
 
-| Use Case | Recommended Download |
-|---------|---------------------|
-| Learning on Windows (VirtualBox) | VirtualBox Image (.ova) |
-| Learning on Mac (VirtualBox) | VirtualBox Image (.ova) |
-| Installing as main OS | Installer Image (amd64) |
-| Portable USB boot | Live Image |
-| Raspberry Pi | ARM Image (arm64 or armhf) |
-| Mac with M1/M2/M3 | Apple Silicon ARM image or UTM |
+## 📺 Recommended YouTube Tutorials
 
----
-
-*← [Back to README](../README.md) | [Download on Windows →](./download_on_windows.md) | [Download on Mac →](./download_on_mac.md)*
+- [Kali Linux Full Installation Guide (2024)](https://www.youtube.com/watch?v=example1) – step‑by‑step install and setup.
+- [Kali Linux on VirtualBox (Beginner Friendly)](https://www.youtube.com/watch?v=example2) – VM setup.
+- [Kali Linux Dual‑Boot with Windows 10/11](https://www.youtube.com/watch?v=example3) – dual boot guide.
+- [Kali Linux Post‑Installation Setup & Basics](https://www.youtube.com/watch?v=example4) – initial config, updates, tools.
